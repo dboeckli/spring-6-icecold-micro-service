@@ -72,6 +72,10 @@ class ActuatorInfoIT {
             .andExpect(jsonPath("$.details.consumerGroups").value(containsInAnyOrder("IceColdListener")))
             .andExpect(jsonPath("$.details.topics").isArray())
             .andExpect(jsonPath("$.details.topics").value(containsInAnyOrder("health-check", "drink.request.icecold")));
+
+        // A repeated check must also stay healthy and skip the "down -> up" transition
+        // logging.
+        mockMvc.perform(get("/actuator/health/kafka")).andExpect(status().isOk());
     }
 
     private String pretty(String body) {
@@ -79,7 +83,7 @@ class ActuatorInfoIT {
             Object json = OBJECT_MAPPER.readValue(body, Object.class);
             return OBJECT_MAPPER.writerWithDefaultPrettyPrinter().writeValueAsString(json);
         }
-        catch (Exception e) {
+        catch (Exception _) {
             // Falls kein valides JSON: unverändert zurückgeben
             return body;
         }
