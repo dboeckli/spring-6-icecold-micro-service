@@ -16,6 +16,7 @@ public class DrinkRequestProcessorImpl implements DrinkRequestProcessor {
             log.info("### Processing Ice Cold drink done...");
         }
         catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
             log.error("Error processing drink request", e);
         }
     }

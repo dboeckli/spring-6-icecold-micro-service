@@ -82,11 +82,19 @@ public class KafkaHealthIndicator implements HealthIndicator {
                 .withDetail("topics", topics.stream().map(TopicListing::name).toList())
                 .build();
         }
-        catch (Exception ex) {
-            wasDownLastCheck = true;
-            log.warn("### Kafka Server connection down to {}", kafkaBootstrapServers, ex);
-            return Health.down(ex).withDetail("kafkaBootstrapServers", kafkaBootstrapServers).build();
+        catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            return downHealth(ex);
         }
+        catch (Exception ex) {
+            return downHealth(ex);
+        }
+    }
+
+    private Health downHealth(Exception ex) {
+        wasDownLastCheck = true;
+        log.warn("### Kafka Server connection down to {}", kafkaBootstrapServers, ex);
+        return Health.down(ex).withDetail("kafkaBootstrapServers", kafkaBootstrapServers).build();
     }
 
 }
