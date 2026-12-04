@@ -1,5 +1,13 @@
 # Spring 6 Ice Cold Microservice
 
+[![Maven Build](https://github.com/dboeckli/spring-6-icecold-micro-service/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/spring-6-icecold-micro-service/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-icecold-micro-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-icecold-micro-service)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-icecold-micro-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-icecold-micro-service)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-icecold-micro-service&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-icecold-micro-service)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-icecold-micro-service&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-icecold-micro-service)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-icecold-micro-service&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-icecold-micro-service)
+
 ## Abstract
 
 Spring Boot 4 / Spring Framework 6 microservice that prepares ice-cold drinks in a distributed
@@ -156,7 +164,7 @@ provides Kafka.
 Allow the kit source (GitHub without cloning):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start a new sandbox:
@@ -185,3 +193,8 @@ Then run the `Spring6IcecoldMicroServiceApplication` run configuration in Intell
 The sandbox mounts the repo via filesystem passthrough, which blocks symlinks — Spotless's `npm install`
 (prettier) would fail with `EPERM` unless npm skips bin links. The kit sets `npm_config_bin_links=false`
 globally, so no manual export is needed.
+
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Boot courses on Udemy.
