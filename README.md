@@ -155,6 +155,18 @@ cd /opt/kafka/bin
 
 You can use the actuator rest call to verify via port 30080
 
+## Tests (Testcontainers)
+
+- Unit tests (`*Test`): `./mvnw test`. `DrinkRequestListenerTest` uses `@EmbeddedKafka` (profile `test`) and
+  needs no Docker container.
+- Integration tests (`*IT`, profile `it`): `./mvnw verify` / `./mvnw clean verify`. They start Kafka from
+  `compose.yaml` via Testcontainers `ComposeContainer` (`ComposeTestSupport`) — isolated Compose project
+  per test class, dynamic host ports (`KAFKA_HOST_PORT`, `KAFKA_HOST_PORT_29092`, `KAFKA_HOST_PORT_9093`)
+  and dynamic Kafka bootstrap/advertised listener. Docker with Compose must be running.
+- Containers are stopped cleanly per class (`compose down -v`); tests do not use
+  `spring.docker.compose.*` (`skip.in-tests: true` in the main configs); Helm sets
+  `SPRING_DOCKER_COMPOSE_ENABLED=false`.
+
 ## Sandbox (local dev environment)
 
 The sandbox is provisioned by the opencode-sandbox-kit and runs as a Docker container. It mounts this

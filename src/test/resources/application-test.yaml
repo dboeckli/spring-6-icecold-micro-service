@@ -2,14 +2,6 @@ spring:
   application:
     name: spring-6-icecold-micro-service
 
-  docker:
-    compose:
-      enabled: true
-      stop:
-        command: down
-      skip:
-        in-tests: true
-
   kafka:
     # See: https://docs.conduktor.io/desktop/kafka-cluster-connection/setting-up-a-connection-to-kafka/connecting-to-kafka-running-on-windows-wsl-2/#two-ways-to-fix-this
     # and: https://stackoverflow.com/questions/46158296/kafka-broker-not-available-at-starting
