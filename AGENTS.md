@@ -12,7 +12,6 @@ maven-enforcer plugin). Single Maven module, package
 - Unit tests only: `./mvnw test`. Single test: `./mvnw test -Dtest=DrinkRequestListenerTest#methodName`.
 - `./mvnw clean install` additionally builds the Docker image and packages the Helm chart into
   `target/helm/repo/`. Skip the Docker build with `-Dskip.docker.build=true`.
-- `-Dskip.start.stop.springboot=true` skips the in-build app boot (spring-boot:start/stop).
 - Start locally: `./mvnw spring-boot:run` (app on `:8080`, Kafka via `compose.yaml`).
 
 After changing code, always verify: run the relevant Maven goal above and report its output
@@ -44,8 +43,14 @@ is needed here. On a normal host (Windows/CI) this does not apply either.
 
 - Naming matters: `*Test` = unit (surefire), `*IT` = integration (failsafe).
 - The listener test (`DrinkRequestListenerTest`) uses `@EmbeddedKafka` + profile `test`.
-- ITs (`Spring6IcecoldMicroServiceApplicationIT`, `KafkaConfigIT`, `ActuatorInfoIT`) use
-  `@SpringBootTest` + profile `it`; they need Docker (Kafka from `compose.yaml`).
+- ITs (`Spring6IcecoldMicroServiceApplicationIT`, `KafkaConfigIT`, `ActuatorInfoIT`) use `@SpringBootTest`
+  + profile `it` and start Kafka from `compose.yaml` via Testcontainers `ComposeContainer`
+  (`ComposeTestSupport`): isolated Compose project per test class, dynamic host ports
+  (`KAFKA_HOST_PORT`, `KAFKA_HOST_PORT_29092`, `KAFKA_HOST_PORT_9093`) and dynamic Kafka bootstrap.
+  Docker (with Compose) must be running; containers are stopped per class via `compose down -v`.
+- `spring.docker.compose.skip.in-tests: true` is set in the main configs; tests/IT profiles must not
+  use `spring.docker.compose.*`. `TestClassOrderer` runs unit tests before ITs.
+- Helm deployment sets `SPRING_DOCKER_COMPOSE_ENABLED=false`; `application-k8s.yaml` disables Compose.
 
 ## Architecture
 

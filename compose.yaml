@@ -2,11 +2,10 @@ services:
   kafka:
     image: confluentinc/cp-kafka:8.4.1
     hostname: kafka
-    container_name: kafka
     ports:
-      - "9092:9092"
-      - "29092:29092"
-      - "9093:9093"
+      - "${KAFKA_HOST_PORT:-9092}:9092"
+      - "${KAFKA_HOST_PORT_29092:-29092}:29092"
+      - "${KAFKA_HOST_PORT_9093:-9093}:9093"
     expose:
       - 9092
     environment:
@@ -22,7 +21,7 @@ services:
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
 
       # first is for internal communication, second for external communication which is exposing the port 29092 (see above in KAFKA_LISTENERS)
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://${KAFKA_ADVERTISED_HOST:-localhost}:${KAFKA_HOST_PORT_29092:-29092}
       #KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
       KAFKA_LOG_DIRS: /var/lib/kafka/data  # Where Kafka stores its logs.
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"  # Kafka will automatically create topics if needed.
@@ -33,6 +32,12 @@ services:
       #volumes:
       # Diese Zeile definiert ein Volume-Mapping. Es verbindet das ./kafka-data-Verzeichnis auf dem Host-System mit dem /var/lib/kafka/data-Verzeichnis im Kafka-Container.
       #- kafka_data:/var/lib/kafka/data  # Store Kafka logs on your local machine.  
+    healthcheck:
+      test: [ "CMD-SHELL", "/usr/bin/kafka-broker-api-versions --bootstrap-server localhost:29092 > /dev/null 2>&1" ]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
 
 #volumes:
 #  kafka_data:        
