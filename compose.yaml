@@ -1,6 +1,6 @@
 services:
   kafka:
-    image: confluentinc/cp-kafka:8.4.1
+    image: confluentinc/cp-kafka:8.4.2
     hostname: kafka
     ports:
       - "${KAFKA_HOST_PORT:-9092}:9092"
